@@ -36,7 +36,7 @@
             : "WEB_BROWSER"
     };
 
-    console.log("[QP] Browser Type cv.Data.browserType:", window.cvData.browserType);
+    console.log("[QP] Browser Type:", window.cvData.browserType);
 
     $(".console-log input[type='text']").val(window.cvData.browserType);
     $survey.updateCustomVariable(200, window.cvData.browserType);
