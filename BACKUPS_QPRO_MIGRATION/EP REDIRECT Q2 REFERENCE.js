@@ -17,3 +17,11 @@ console.log("pos = " + pos);
 var $radio = $('input[type=radio][aria-posinset="' + pos + '"]');
 $radio.prop('checked', true).trigger('change');
 
+
+
+
+    window.cvData = {
+        browserType: isWebView
+            ? "IN_APP_BROWSER"
+            : "WEB_BROWSER"
+    };
