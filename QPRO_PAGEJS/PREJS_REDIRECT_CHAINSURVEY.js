@@ -22,7 +22,7 @@ $answer.prop('checked', true).trigger('change');
 
 
 
-//Original version
+//Original version ==========================================================================================================
 var ep = window.cvData.browserType;
 // for testing -> var ep = "IN_APP_BROWSER"
 console.log("ep = " + ep);
@@ -35,7 +35,7 @@ $radio.prop('checked', true).trigger('change');
 
 
 
-//Q1 REDIRECT PREJS VERSION 2
+//Q1 REDIRECT PREJS VERSION 2 ===============================================================================================
 
 console.log("======ENTER EP d-none =======");
 
@@ -121,3 +121,52 @@ var $options = $('.EP input[type="radio"]');
 
 var selectedValueREDIRECT=$survey.getSelectedOption("EP");
 console.log("==================== selectedValueREDIRECT:  =========================> " + selectedValueREDIRECT);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// Q2 Q1 REDIRECT AUTOSELECT WITH FAILSAFE LOGIC ADDED ==========================================================================================================================================================
+// Welcome Challenge SGP UAT
+
+(function () {
+  var ep  = (window.cvData && window.cvData.browserType) || "";
+  var pos = (ep === "IN_APP_BROWSER") ? "1" : "2";
+ 
+  function setRadio() {
+    var $radio = $('.EP input[type=radio][aria-posinset="' + pos + '"]');
+
+    if ($radio.length && !$radio.prop('checked')) {
+      $radio.prop('checked', true).trigger('change');
+    }
+    return $radio.length > 0;
+  }
+ 
+  var advanced = false;
+  function goNext() {
+    if (advanced) return;
+    advanced = true;
+    // adjust this selector to your platform's Next button
+    $('#SurveySubmitButtonElement').first().click();
+  }
+ 
+  $(function () {
+    if (setRadio()) { goNext(); return; }
+    var tries = 0, t = setInterval(function () {
+      if (setRadio()) { clearInterval(t); goNext(); }
+      else if (++tries > 20) { clearInterval(t); goNext(); } // give up, still move on
+    }, 250);
+  });
+})();

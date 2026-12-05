@@ -34,3 +34,25 @@ $(document).ready(function() {
         }
     }
 });
+
+
+
+
+
+
+    
+ $(document).ready(function() {
+    
+    $(".btn.btn-back").on("click", function () {
+
+        sessionStorage.setItem("surveyProgressDirection", "Back");
+    });
+    
+    $("#SurveySubmitButtonElement").on("click", function () {
+
+        sessionStorage.setItem("surveyProgressDirection", "Next");
+    });
+    //var direction = sessionStorage.getItem("surveyProgressDirection");
+
+
+});
