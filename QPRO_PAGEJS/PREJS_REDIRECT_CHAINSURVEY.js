@@ -1,4 +1,4 @@
-PREJS_REDIRECT_CHAINSURVEY
+//PREJS_REDIRECT_CHAINSURVEY
 
 
 //=======================================Q1 REDIRECT PREJS=========================================
@@ -22,6 +22,7 @@ $answer.prop('checked', true).trigger('change');
 
 
 
+
 //Original version ==========================================================================================================
 var ep = window.cvData.browserType;
 // for testing -> var ep = "IN_APP_BROWSER"
@@ -32,6 +33,7 @@ console.log("pos = " + pos);
 
 var $radio = $('input[type=radio][aria-posinset="' + pos + '"]');
 $radio.prop('checked', true).trigger('change');
+
 
 
 
@@ -94,7 +96,7 @@ $radio.prop('checked', true).trigger('change');
 
 
 
-// Q2 REDIRECT PREJS VERSION 2 ==================================================================
+// Q2 REDIRECT PREJS VERSION 2 ==================================================================================
 
 console.log("========== ENTER EP REDIRECT ================");
 
@@ -124,7 +126,56 @@ console.log("==================== selectedValueREDIRECT:  ======================
 
 
 
+//Q2 Q3 Q4 REDIRECTION LOGIC WITH FALLBACK =======================================================================
+//Q3 france
+(function () {
+console.log("enters redirection page Q3");
+  var ep  = (window.cvData && window.cvData.browserType) || "";
+  var pos = (ep === "IN_APP_BROWSER") ? "1" : "2";
 
+  function setRadio() {
+   var $radio = $('.EP input[type=radio][aria-posinset="' + pos + '"]');
+   if ($radio.length && !$radio.prop('checked')) {
+     $radio.prop('checked', true).trigger('change');
+   }
+   return $radio.length > 0;
+  }
+
+  $(function () {
+   if (setRadio()) return;
+   var tries = 0, t = setInterval(function () {
+     if (setRadio() || ++tries > 20) clearInterval(t);
+   }, 250);
+  });
+
+  window.addEventListener('pageshow', function (e) { if (e.persisted) setRadio(); });
+})();
+
+
+
+
+//Q4 france
+(function () {
+  var ep  = (window.cvData && window.cvData.browserType) || "";
+  var pos = (ep === "IN_APP_BROWSER") ? "1" : "2";
+
+  function setRadio() {
+   var $radio = $('.EP input[type=radio][aria-posinset="' + pos + '"]');
+   if ($radio.length && !$radio.prop('checked')) {
+     $radio.prop('checked', true).trigger('change');
+   }
+   return $radio.length > 0;
+  }
+
+  $(function () {
+   if (setRadio()) return;
+   var tries = 0, t = setInterval(function () {
+     if (setRadio() || ++tries > 20) clearInterval(t);
+   }, 250);
+  });
+
+  window.addEventListener('pageshow', function (e) { if (e.persisted) setRadio(); });
+})();
 
 
 

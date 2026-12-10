@@ -1,0 +1,39 @@
+//qp MARKERS HTML ENDING PAGES
+//Original version
+var ep = window.cvData.browserType;
+// for testing -> var ep = "IN_APP_BROWSER"
+console.log("ep = " + ep);
+
+var pos = (ep == "IN_APP_BROWSER") ? "2" : "1";
+console.log("pos = " + pos);
+
+var $radio = $('input[type=radio][aria-posinset="' + pos + '"]');
+$radio.prop('checked', true).trigger('change');
+
+
+
+
+
+<span id="qp-success-marker" style="display:none;">survey_completed</span> 
+<span id="cs" style="display:none;">${CS}</span> 
+<span id="mobileQ1" style="display:none;">${mobileQ1}</span>
+<span id="emailQ1" style="display:none;">${EmailQ1}</span>
+
+
+<span id="qp-success-marker" style="display:none;">survey_completed</span>
+ <span id="cs" style="display:none;">${CS}</span>
+  <span id="mobileQ1" style="display:none;">${mobileQ1}</span> 
+  <span id="emailQ1" style="display:none;">${EmailQ1}</span>
+
+
+
+<span id="qp-success-marker" style="display:none;">survey_completed</span>
+ <span id="cs" style="display:none;">${CS}</span>
+  <span id="mobileQ1" style="display:none;">${mobileQ1}</span>
+   <span id="emailQ1" style="display:none;">${EmailQ1}</span>
+
+
+
+
+  <span id="qp-success-marker" style="display:none;">survey_terminated</span>
+  <span id="qp-success-marker" style="display:none;">survey_terminated</span></div>
