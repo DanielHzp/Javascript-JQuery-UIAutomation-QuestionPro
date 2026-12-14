@@ -1,0 +1,360 @@
+//NIQ 2025 THEME VERINT
+
+<html>
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/css/select2.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/js/select2.min.js"></script>
+    <!-- font  -->
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;700&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <!-- Meta tag to ensure proper rendering and touch zooming on mobile devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <!-- Title of the page, which is dynamically set using a placeholder %TITLE% -->
+    <title>%TITLE%</title>
+</head>
+<body>
+    <script>
+        // jQuery function that runs when the document is ready
+        $(function() { 
+            // Remove elements with class "ribbon" and "parent" from the DOM
+            $('.ribbon').remove(); 
+        });
+    </script>
+
+<!-- Main container for the page content -->
+<div class="container-fluid page-content page-bg-image page-bg-color">
+
+<!-- Sticky Logo Container -->
+<div class="row sticky2">
+<div class="col-md-10 col-md-offset-1" style="margin-left:15px; margin-right:15px;">
+%LOGO%
+</div>
+</div>
+
+        <!-- First row with content, centered with margins -->
+        <div class="row">
+            <div class="col-md-10 col-md-offset-1" style="margin-left:15px; margin-right:15px;">
+                %CONTENT% <!-- Placeholder for the main content -->
+            </div>
+        </div>
+
+        <!-- Second row with a progress bar, centered with margins -->
+        <div class="row">
+            <div class="col-xs-6 col-xs-offset-3 col-md-4 col-md-offset-4" style="margin-left:15px; margin-right:15px;">
+                %PROGRESS_BAR% <!-- Placeholder for the progress bar -->
+            </div>
+        </div>
+
+        <!-- Third row with a tagline, centered with margins -->
+        <div class="row">
+            <div class="col-md-10 col-md-offset-1 text-center" style="margin-left:15px; margin-right:15px;">
+                %TAG_LINE% <!-- Placeholder for the tagline -->
+            </div>
+        </div>
+
+<!-- Sticky buttons wrapper using sticky positioning -->
+<div class="row" id="footerFixed" style="position: fixed; bottom: 0; left: -15px; width:100%; background: white; z-index: 1000; padding: 25px 0;">
+  <div class="col-md-10 col-md-offset-1" style="margin-left:15px; margin-right:15px;">
+    %BUTTONS%
+    <div id="stickyTXT"></div>
+  </div>
+</div>
+
+    <script>
+        // Event listener for submit buttons
+        $('input[type="submit"]').click(function () { 
+            // Store the button's ID in localStorage
+            localStorage.button = $(this).attr('id'); 
+            var buttonId = $(this).attr('id');
+            localStorage.setItem('surveyButtonId', buttonId);
+        }); 
+
+        // jQuery function that runs when the document is ready
+        $(document).ready(function () {
+            // Get the value of the hidden input field with id "CurrentPageId"
+            var currentPageId = $("#CurrentPageId").val();
+        });
+    </script>
+
+<script>
+  // Overwrite the current history entry (replaces previous)
+  history.replaceState(null, null, location.href);
+  history.pushState(null, null, location.href);
+
+  window.addEventListener('popstate', function () {
+    // Trap user in place even on double-back
+    history.pushState(null, null, location.href);
+  });
+</script>
+
+<script>
+window.transformToAccordion = function(optionLabels, statements, questionId, optionType) {
+    console.log("Step 2 iniciado. Tipo de opção:", optionType);
+
+    $('thead').remove();
+    $('colgroup').remove();
+
+    var $tbody = $('tbody');
+    if ($tbody.length === 0) return;
+
+    var $accordionList = $('<ol style="list-style: none; padding-left: 0;"></ol>');
+    var $rows = $tbody.find('tr');
+
+    $rows.each(function (i) {
+        var $row = $(this);
+        var $brandCell = $row.find('td').first();
+        var topicId = $brandCell.attr('id') || '';
+        var imgnb = i + 1;
+        var brandName = '<span id="img' + imgnb + '"></span>' + statements[i];
+
+        var $firstInput = $row.find('input[type="' + optionType + '"]').first();
+        var groupName = $firstInput.attr('name');
+
+        var $header = $('<div class="accordion-header" style="cursor: pointer; padding: 10px; background: #f4f4f4; border: 1px solid #ccc; border-radius: 5px; display: flex; justify-content: space-between; align-items: center;">' +
+            '<span style="font-weight: bold;">' + brandName + '</span>' +
+            '<span style="display: flex; align-items: center; font-size: 28px; line-height: 1; margin-left: 10px;">' +
+                '<span class="checkmark" style="color: green; display: none; margin-left: 10px;">&#10003;</span>' +
+                '<span class="toggle-icon" style="margin-left: 10px;">' + (i === 0 ? '&#8722;' : '+') + '</span>' +
+            '</span>' +
+        '</div>');
+
+        var $optionsContainer = $('<div class="accordion-options" style="padding: 10px 15px;"></div>');
+
+        var responseCells = $row.find('td.response');
+        responseCells.each(function(optionIndex) {
+            var $cell = $(this);
+            var $input = $cell.find('input[type="' + optionType + '"]');
+            if ($input.length === 0) return;
+
+            var value = $input.val();
+            var id = $input.attr('id');
+            var name = $input.attr('name');
+            var labelText = optionLabels[optionIndex] || '';
+
+            var $option = $('<div style="margin-bottom: 5px;">' +
+                '<input type="' + optionType + '" name="' + name + '" value="' + value + '" id="' + id + '" />' +
+                '<label for="' + id + '"><span style="margin-left: 5px;">' + labelText + '</span></label>' +
+            '</div>');
+
+            $optionsContainer.append($option);
+        });
+
+        if (i !== 0) $optionsContainer.hide();
+
+        var $accordionItem = $('<li style="margin-bottom: 10px;" id="' + topicId + '"></li>');
+        $accordionItem.append($header).append($optionsContainer);
+        $accordionList.append($accordionItem);
+    });
+
+    $tbody.replaceWith($accordionList);
+
+    // Toggle logic
+    $accordionList.on('click', '.accordion-header', function () {
+        var $header = $(this);
+        var $item = $header.closest('li');
+        var $options = $item.find('.accordion-options');
+        var $icon = $header.find('.toggle-icon');
+
+        if ($options.is(':visible')) {
+            $options.slideUp(200);
+            $icon.html('+');
+        } else {
+            $accordionList.find('.accordion-options:visible').slideUp(200);
+            $accordionList.find('.toggle-icon').html('+');
+            $options.slideDown(200);
+            $icon.html('&#8722;');
+        }
+    });
+
+    // Radio logic
+    if (optionType === 'radio') {
+        $accordionList.on('change', 'input[type="radio"]', function () {
+            var $current = $(this).closest('li');
+            var $next = $current.next('li');
+            var $currentOptions = $current.find('.accordion-options');
+            var $checkmark = $current.find('.checkmark');
+            var $currentToggleIcon = $current.find('.toggle-icon');
+
+            $checkmark.show();
+            $current.find('.missing-x').remove();
+
+            $currentOptions.slideUp(200);
+            $currentToggleIcon.html('+');
+
+            if ($next.length) {
+                var $nextOptions = $next.find('.accordion-options');
+                var $nextIcon = $next.find('.toggle-icon');
+                $nextOptions.slideDown(200);
+                $nextIcon.html('&#8722;');
+                $('html, body').animate({ scrollTop: $next.offset().top - 400 }, 300);
+            }
+        });
+    }
+
+    // Checkbox logic
+    else if (optionType === 'checkbox') {
+        $accordionList.on('change', 'input[type="checkbox"]', function () {
+            var $item = $(this).closest('li');
+            var $checkmark = $item.find('.checkmark');
+            var $redX = $item.find('.missing-x');
+            var hasChecked = $item.find('input[type="checkbox"]:checked').length > 0;
+
+            if (hasChecked) {
+                $checkmark.show();
+                $redX.remove();
+            } else {
+                $checkmark.hide();
+            }
+        });
+    }
+
+    // BN button logic to show red X for unanswered
+    $('#BN').on('click', function () {
+        $accordionList.find('li').each(function () {
+            var $item = $(this);
+            var $header = $item.find('.accordion-header');
+            var $checkmark = $header.find('.checkmark');
+            var $existingX = $header.find('.missing-x');
+
+            if ($existingX.length) $existingX.remove();
+
+            if (!$checkmark.is(':visible')) {
+                var $redX = $('<span class="missing-x" style="color: red; margin-left: 10px;">&#10007;</span>'); // ✗
+                $header.find('.toggle-icon').before($redX);
+            }
+        });
+    });
+};
+</script>
+
+<script>
+function runStep1(questionId, rand1) {
+// script for row randomization on accordion style questions
+    console.log("Random order:", rand1);
+
+    let $tableBody = $("table tbody");
+    let $responseLists = $(".response-area ol.response-set");
+
+    if ($tableBody.length > 0) {
+        console.log("Desktop version detected.");
+        let randomizedRows = [];
+
+        rand1.forEach(optionNumber => {
+            let rowId = `${questionId}T_${optionNumber}`;
+            let $row = $(`#${rowId}`).closest("tr");
+            if ($row.length > 0) {
+                randomizedRows.push($row[0]);
+            }
+        });
+
+        $tableBody.empty().append(randomizedRows);
+
+        $("tr").removeClass('even-row odd-row')
+               .filter(':odd').addClass('odd-row')
+               .end()
+               .filter(':even').addClass('even-row');
+
+    } else if ($responseLists.length > 0) {
+        console.log("Mobile version detected.");
+        let randomizedLists = [];
+
+        rand.forEach(optionNumber => {
+            let listId = `${questionId}T_${optionNumber}`;
+            let $list = $(`#${listId}`).closest("ol");
+            if ($list.length > 0) {
+                randomizedLists.push($list[0]);
+            }
+        });
+
+        $(".response-area").empty().append(randomizedLists);
+
+        $("ol").removeClass('even-row odd-row')
+               .filter(':odd').addClass('odd-row')
+               .end()
+               .filter(':even').addClass('even-row');
+    }
+
+    // Shuffle array function
+    function shuffle(array) {
+        let currentIndex = array.length, randomIndex;
+        while (currentIndex !== 0) {
+            randomIndex = Math.floor(Math.random() * currentIndex);
+            currentIndex--;
+            [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+        }
+        return array;
+    }
+
+}
+</script>
+
+<script>
+function runStep2(questionId, rand2) {
+// script for column randomization of accordion style questions
+    console.log("Random order:", rand2);
+
+    const $tableBody = $("table tbody");
+    const $accordion = $(".accordion-options");
+
+    if ($tableBody.length > 0) {
+        console.log("Desktop version detected — no changes made here.");
+        // If needed, keep your original desktop logic here
+        return;
+    }
+
+    if ($accordion.length > 0) {
+        console.log("Accordion version detected — applying column randomization.");
+
+        $accordion.each(function () {
+            const $container = $(this);
+            const $options = $container.children("div").get();
+
+            // Extract numerical part from input ID and map with the div
+            const sorted = $options.map(div => {
+                const input = $(div).find("input");
+                const match = input.attr("id").match(/_(\d+)$/);
+                const num = match ? parseInt(match[1]) : NaN;
+                return { div, idNum: num };
+            }).filter(x => !isNaN(x.idNum));
+
+            // Reorder by shuffled `rand2` array
+            sorted.sort((a, b) => rand2.indexOf(a.idNum) - rand2.indexOf(b.idNum));
+
+            // Clear and append reordered divs
+            $container.empty();
+            sorted.forEach(item => {
+                $container.append(item.div);
+            });
+        });
+    }
+
+    // Utility: Get available values from inputs ending in _1, _2...
+    function getAvailableOptionValues() {
+        const values = [];
+        $('.accordion-options input[type="radio"]').each(function () {
+            const match = this.id.match(/_(\d+)$/);
+            const val = match ? parseInt(match[1]) : null;
+            if (val && !values.includes(val)) {
+                values.push(val);
+            }
+        });
+        return values;
+    }
+
+}
+</script>
+
+<script>
+    $('input[type="submit"]').click(function () { 
+        localStorage.button = $(this).attr('id'); 
+        // Get the id attribute of the clicked submit button
+        var buttonId = $(this).attr('id');
+        // Store the buttonId in localStorage
+        localStorage.setItem('surveyButtonId', buttonId);
+    }); 
+</script>
+
+    <!-- Hidden input field to simulate the current page ID -->
+    <input type="hidden" id="CurrentPageId" value="Submit">
+</body>
+</html>
