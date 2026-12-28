@@ -1,4 +1,3 @@
-//FindFetchIdQProIntegration2
 //This script is tailored to receive as many fetch lookups as needed incoming in the webhook body
 //Ideally the same structure of column headers and rows must be kept in all workbooks where this script will be run
 //Use typescript interface... synatx
@@ -128,7 +127,8 @@ function main(
             missingColumns: missingColumns
         });
     }
-    //DH Here is we could evaluate if optimization with native excel functions called with typescript syntax methods for excel Range.find()
+//DH Here is we could evaluate if optimization with native excel functions called with typescript syntax methods for excel Range.find()
+//Option A
     // Read the FetchId column once.
     const fetchIdValues = worksheet
         .getRangeByIndexes(
@@ -163,6 +163,34 @@ function main(
     const absoluteRowIndex =
         firstRowIndex + relativeRowIndex + 1;
 
+
+//Extraction option B
+/*
+    // Read the FetchId column once.
+    // DH: Use native Excel Range.find() instead of reading all FetchIds.
+    const fetchIdRange = worksheet.getRangeByIndexes(
+        firstRowIndex + 1,
+        firstColumnIndex,
+        rowCount - 1,
+        1
+    );
+
+    const matchedCell = fetchIdRange.find(fetchId.trim(), {
+        completeMatch: true,
+        matchCase: false,
+        searchDirection: ExcelScript.SearchDirection.forward
+    });
+
+    if (!matchedCell) {
+        return JSON.stringify({
+            found: false,
+            fetchId: fetchId,
+            errorCode: "FETCH_ID_NOT_FOUND"
+        });
+    }
+
+    const absoluteRowIndex = matchedCell.getRowIndex();
+*/
     // Read the matching row once, regardless of lookup count.
     const matchedRow = worksheet
         .getRangeByIndexes(
@@ -187,5 +215,5 @@ function main(
     });
 
     return JSON.stringify(response);
-
+  
 }
